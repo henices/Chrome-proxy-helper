@@ -38,6 +38,11 @@
     "Microsoft YaHei", "Yu Gothic UI", "Meiryo",
     "Noto Sans SC", "Noto Sans JP",
     sans-serif;
+
+  --font-mono:
+    ui-monospace, "SF Mono", Menlo,
+    "Cascadia Code", Consolas,
+    monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -71,12 +76,13 @@
 }
 
 body {
-  width: 240px;
+  width: 260px;
   font-family: var(--font);
   font-size: 13px;
   color: var(--text-primary);
   background: var(--bg);
-  padding: 4px;
+  padding: 5px;
+  user-select: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -199,16 +205,30 @@ li {
 }
 
 /* ---- Profile item (accordion) ---- */
-#profile-list .profile-item { margin-bottom: 1px; }
+#profile-list .profile-item {
+  margin-bottom: 2px;
+  border: 1px solid transparent;
+  transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
 #profile-list .profile-item:last-child { margin-bottom: 0; }
 
+#profile-list .profile-item.expanded {
+  background: var(--surface);
+  border-color: var(--border);
+  padding: 2px;
+}
+
 .profile-head {
-  border-radius: var(--radius);
+  border-radius: calc(var(--radius) - 2px);
   cursor: pointer;
   transition: background var(--duration) var(--ease);
 }
 
-.profile-item:not(.expanded) .profile-head:hover {
+.profile-item.expanded .profile-head {
+  padding: 8px 10px;
+}
+
+.profile-head:hover {
   background: var(--surface-hover);
 }
 
@@ -245,12 +265,16 @@ li {
 }
 
 /* ---- Active profile ---- */
-.profile-item.active .profile-head {
+.profile-item.active:not(.expanded) .profile-head {
   background: var(--accent-soft);
 }
 
 .profile-item.active:not(.expanded) .profile-head:hover {
   background: var(--accent-medium);
+}
+
+#profile-list .profile-item.active.expanded {
+  border-color: var(--accent-ring);
 }
 
 .profile-item.active .profile-head .icon {
@@ -272,7 +296,7 @@ li {
 
 /* ---- Mode sub-list ---- */
 .modes {
-  padding: 2px 0 4px;
+  padding: 2px 2px 3px;
   display: none;
 }
 
@@ -282,7 +306,7 @@ li {
 
 .modes li {
   border-radius: var(--radius-sm);
-  margin: 1px 0 1px 8px;
+  margin: 1px 0 1px 4px;
   cursor: pointer;
   transition: background var(--duration) var(--ease);
 }
@@ -375,25 +399,103 @@ li {
   display: block;
 }
 
-/* current mode of the active profile — live indicator */
-.profile-item.active .modes li.current {
+/* =============================================
+   Flat mode rows (single-profile mode)
+   ============================================= */
+#profile-list > li.mode-row {
+  margin-bottom: 1px;
+  cursor: pointer;
+  transition: background var(--duration) var(--ease);
+}
+
+#profile-list > li.mode-row:last-child { margin-bottom: 0; }
+
+#profile-list > li.mode-row .menu {
+  padding: 8px 10px;
+}
+
+#profile-list > li.mode-row .menu .label-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+  padding-right: 16px;
+}
+
+#profile-list > li.mode-row .menu .text {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text-primary);
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#profile-list > li.mode-row .menu > .text {
+  flex: 1;
+  padding-right: 16px;
+}
+
+#profile-list > li.mode-row .menu .subtext {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 450;
+  color: var(--text-tertiary);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#profile-list > li.mode-row.current .menu .subtext {
+  color: var(--accent);
+  opacity: 0.78;
+}
+
+#profile-list > li.mode-row:hover {
+  background: var(--surface-hover);
+}
+
+#profile-list > li.mode-row:hover .menu .icon {
+  border-color: var(--border-strong);
+}
+
+#profile-list > li.mode-row:active {
+  background: var(--surface-active);
+  transition-duration: 60ms;
+}
+
+/* Current live mode (shared across multi-profile & single-profile) */
+.profile-item.active .modes li.current,
+#profile-list > li.mode-row.current {
   background: var(--accent-soft);
 }
 
-.profile-item.active .modes li.current:hover {
+.profile-item.active .modes li.current:hover,
+#profile-list > li.mode-row.current:hover {
   background: var(--accent-medium);
 }
 
-.profile-item.active .modes li.current .menu .icon svg {
+#profile-list > li.mode-row.current .menu .icon {
+  border-color: var(--accent-ring);
+}
+
+.profile-item.active .modes li.current .menu .icon svg,
+#profile-list > li.mode-row.current .menu .icon svg {
   stroke: var(--accent);
 }
 
-.profile-item.active .modes li.current .menu .text {
+.profile-item.active .modes li.current .menu .text,
+#profile-list > li.mode-row.current .menu .text {
   color: var(--accent);
   font-weight: 650;
 }
 
-.profile-item.active .modes li.current::after {
+.profile-item.active .modes li.current::after,
+#profile-list > li.mode-row.current::after {
   content: '';
   position: absolute;
   right: 12px;
@@ -405,6 +507,14 @@ li {
   background: var(--success);
   box-shadow: 0 0 0 0 var(--success-ring);
   animation: pulse 2.4s var(--ease) infinite;
+}
+
+#profile-list > li.mode-divider {
+  height: 1px;
+  background: var(--divider);
+  margin: 4px 10px;
+  border-radius: 0;
+  pointer-events: none;
 }
 
 @keyframes pulse {
@@ -441,7 +551,7 @@ li {
 #config-proxy .menu .icon svg {
   width: 14px;
   height: 14px;
-  stroke: var(--text-tertiary);
+  stroke: var(--text-secondary);
   stroke-width: 1.6;
   fill: none;
   stroke-linecap: round;
@@ -452,20 +562,20 @@ li {
 }
 
 #config-proxy:hover .menu .icon svg {
-  stroke: var(--text-secondary);
+  stroke: var(--text-primary);
   transform: rotate(60deg);
 }
 
 #config-proxy .menu .text {
   font-size: 12.5px;
-  font-weight: 500;
-  color: var(--text-tertiary);
+  font-weight: 550;
+  color: var(--text-secondary);
   letter-spacing: -0.005em;
   transition: color var(--duration) var(--ease);
 }
 
 #config-proxy:hover .menu .text {
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 /* =============================================
@@ -499,15 +609,25 @@ hr {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-#profile-list > .profile-item {
-  animation: slideUp 220ms var(--ease) both;
+#profile-list > .profile-item,
+#profile-list > .mode-row {
+  animation: slideUp 200ms var(--ease) both;
+}
+
+body.no-entrance #profile-list > .profile-item,
+body.no-entrance #profile-list > .mode-row {
+  animation: none;
 }
 
 /* Light stagger — three steps then synchronous */
-#profile-list > .profile-item:nth-child(1) { animation-delay: 20ms; }
-#profile-list > .profile-item:nth-child(2) { animation-delay: 50ms; }
-#profile-list > .profile-item:nth-child(3) { animation-delay: 80ms; }
-#profile-list > .profile-item:nth-child(n+4) { animation-delay: 100ms; }
+#profile-list > .profile-item:nth-child(1),
+#profile-list > .mode-row:nth-child(1) { animation-delay: 20ms; }
+#profile-list > .profile-item:nth-child(2),
+#profile-list > .mode-row:nth-child(2) { animation-delay: 50ms; }
+#profile-list > .profile-item:nth-child(3),
+#profile-list > .mode-row:nth-child(3) { animation-delay: 80ms; }
+#profile-list > .profile-item:nth-child(n+4),
+#profile-list > .mode-row:nth-child(n+4) { animation-delay: 100ms; }
 
 /* =============================================
    CJK / Cyrillic refinements
@@ -520,7 +640,9 @@ hr {
 :lang(zh) { font-feature-settings: "palt"; }
 
 li .profile-name:lang(zh),
-li .profile-name:lang(ja) {
+li .profile-name:lang(ja),
+#profile-list > li.mode-row .menu .text:lang(zh),
+#profile-list > li.mode-row .menu .text:lang(ja) {
   line-height: 1.35;
 }
 

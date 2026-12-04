@@ -2,6 +2,8 @@
 // Loaded via <script> in pages and via importScripts() in the service worker.
 
 var PROFILES_SCHEMA_VERSION = 2;
+var PROFILE_MODE_SINGLE = 'single';
+var PROFILE_MODE_MULTI = 'multi';
 
 // Chrome's PAC fetcher only accepts http://, https:// and data: URLs
 // (net::PacFileFetcherImpl::IsUrlSchemeAllowed); file:// was removed in
@@ -118,17 +120,38 @@ function _profileDefaultName() {
 // Legacy localized values used as the default profile name in earlier builds.
 var _LEGACY_DEFAULT_NAMES = { '默认': true, 'proxy': true };
 
-function _renameLegacyDefault(profiles, cb) {
-    var p = profiles && profiles['default'];
-    if (!p || !_LEGACY_DEFAULT_NAMES[p.name]) { cb && cb(); return; }
-    p.name = _profileDefaultName();
-    chrome.storage.local.set({ profiles: profiles }, function() { cb && cb(); });
+function normalizeProfileMode(mode, profiles) {
+    if (mode === PROFILE_MODE_SINGLE || mode === PROFILE_MODE_MULTI) return mode;
+    return (profiles && Object.keys(profiles).length > 1) ? PROFILE_MODE_MULTI : PROFILE_MODE_SINGLE;
+}
+
+function resolveActiveProfileId(profiles, activeId) {
+    if (!profiles) return null;
+    if (activeId && profiles[activeId]) return activeId;
+    if (profiles['default']) return 'default';
+    var ids = Object.keys(profiles);
+    return ids.length ? ids[0] : null;
 }
 
 function ensureMigrated(cb) {
     chrome.storage.local.get(null, function(result) {
         if (result.schemaVersion === PROFILES_SCHEMA_VERSION && result.profiles) {
-            _renameLegacyDefault(result.profiles, function() { cb && cb(); });
+            var patch = {};
+            var defaultProfile = result.profiles['default'];
+            if (defaultProfile && _LEGACY_DEFAULT_NAMES[defaultProfile.name]) {
+                defaultProfile.name = _profileDefaultName();
+                patch.profiles = result.profiles;
+            }
+            var normalizedMode = normalizeProfileMode(result.profileMode, result.profiles);
+            if (result.profileMode !== normalizedMode) {
+                patch.profileMode = normalizedMode;
+            }
+            var resolvedActive = resolveActiveProfileId(result.profiles, result.activeProfileId);
+            if (resolvedActive && resolvedActive !== result.activeProfileId) {
+                patch.activeProfileId = resolvedActive;
+            }
+            if (!Object.keys(patch).length) { cb && cb(); return; }
+            chrome.storage.local.set(patch, function() { cb && cb(); });
             return;
         }
 
@@ -145,6 +168,7 @@ function ensureMigrated(cb) {
 
         var update = {
             schemaVersion: PROFILES_SCHEMA_VERSION,
+            profileMode: PROFILE_MODE_SINGLE,
             activeProfileId: 'default',
             profiles: { 'default': profile }
         };
@@ -161,9 +185,15 @@ function ensureMigrated(cb) {
 }
 
 function listProfiles(cb) {
-    chrome.storage.local.get(['profiles', 'activeProfileId'], function(r) {
-        cb(r.profiles || {}, r.activeProfileId || null);
+    chrome.storage.local.get(['profiles', 'activeProfileId', 'profileMode'], function(r) {
+        var profiles = r.profiles || {};
+        cb(profiles, resolveActiveProfileId(profiles, r.activeProfileId), normalizeProfileMode(r.profileMode, profiles));
     });
+}
+
+function setProfileMode(mode, cb) {
+    var normalized = mode === PROFILE_MODE_MULTI ? PROFILE_MODE_MULTI : PROFILE_MODE_SINGLE;
+    chrome.storage.local.set({ profileMode: normalized }, function() { cb && cb(normalized); });
 }
 
 function getProfile(id, cb) {

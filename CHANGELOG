@@ -1,6 +1,21 @@
 ChangeLog
 ===================================================
 
+2026-12-04 (2.1.6)
+    1. Add an "Enable Multiple Profiles" toggle under General -> Advanced
+       Settings to switch between single-profile and multi-profile modes while
+       preserving any stored profiles.
+    2. In single-profile mode, restore the flat popup layout (configured proxy
+       types + Direct / System / Auto Detect), hide the top Profiles bar in
+       Options, and disable the Alt+P profile-cycling shortcut.
+    3. Default fresh installs and single-profile upgrades to single-profile
+       mode; existing setups with more than one profile remain in multi-profile
+       mode.
+    4. Overall UI polish across popup and options: show endpoint details on
+       single-profile popup rows, remove click-flicker on mode switch, unify
+       sidebar brand/nav icons and form alignment, add password visibility
+       toggle and auto-save confirmation toast, and refine dark-mode contrast.
+
 2026-11-18 (2.1.5)
     1. Fix proxy credentials leaking to websites: only supply stored
        credentials for proxy-authentication challenges, not origin servers.

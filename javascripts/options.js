@@ -7,6 +7,24 @@
 var currentEditingId = null;
 var activeProfileId = null;
 var allProfiles = {};
+var saveToastTimer = null;
+
+function showSaveToast() {
+    var el = document.getElementById('save-toast');
+    if (!el) return;
+    el.classList.add('visible');
+    clearTimeout(saveToastTimer);
+    saveToastTimer = setTimeout(function() {
+        el.classList.remove('visible');
+    }, 1500);
+}
+
+function applyProfileModeUI(mode) {
+    var isSingle = mode === PROFILE_MODE_SINGLE;
+    document.body.classList.toggle('single-profile', isSingle);
+    $('#multi-profile').prop('checked', !isSingle);
+    $('#profile-mode-hint').toggle(isSingle && Object.keys(allProfiles).length > 1);
+}
 
 function refreshProfileSelect() {
     var $sel = $('#profile-select').empty();
@@ -104,28 +122,39 @@ function save() {
         readFormIntoProfile(stored);
         stored.id = id;
         profiles[id] = stored;
-        var freshActive = r.activeProfileId || null;
+        var freshActive = resolveActiveProfileId(profiles, r.activeProfileId);
         chrome.storage.local.set({ profiles: profiles }, function() {
             allProfiles[id] = stored;
             activeProfileId = freshActive;
             updateActiveBadge();
+            showSaveToast();
             if (id === freshActive) applyProfile(id);
         });
     });
 }
 
 function reloadAndRender(selectId, cb) {
-    listProfiles(function(profiles, active) {
+    listProfiles(function(profiles, active, profileMode) {
         allProfiles = profiles;
         activeProfileId = active;
-        if (selectId && allProfiles[selectId]) {
+        if (profileMode === PROFILE_MODE_SINGLE) {
+            currentEditingId = activeProfileId;
+        } else if (selectId && allProfiles[selectId]) {
             currentEditingId = selectId;
         } else if (!allProfiles[currentEditingId]) {
-            currentEditingId = activeProfileId || Object.keys(allProfiles)[0];
+            currentEditingId = activeProfileId;
         }
+        applyProfileModeUI(profileMode);
         refreshProfileSelect();
         loadProxyDataFor(currentEditingId);
         cb && cb();
+    });
+}
+
+function onProfileModeChange() {
+    var mode = $('#multi-profile').is(':checked') ? PROFILE_MODE_MULTI : PROFILE_MODE_SINGLE;
+    setProfileMode(mode, function() {
+        reloadAndRender(null, showSaveToast);
     });
 }
 
@@ -197,7 +226,8 @@ document.addEventListener('DOMContentLoaded', function() {
     $('#profile-duplicate').on('click', onDuplicateProfile);
     $('#profile-delete').on('click', onDeleteProfile);
 
-    $('.mainview input, .mainview textarea, .mainview select').not('#pac-type').on('change', save);
+    $('.mainview input, .mainview textarea, .mainview select').not('#pac-type, #multi-profile').on('change', save);
+    $('#multi-profile').on('change', onProfileModeChange);
 
     $('#rules-mode').on('change', function() {
         applyRulesModeUI($('#rules-mode').val());
@@ -214,6 +244,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
     var pacFile = document.getElementById('pac-file');
     if (pacFile) pacFile.addEventListener('change', readSingleFile, false);
+
+    $('#toggle-password').on('click', function() {
+        var $pwd = $('#password');
+        var showing = $pwd.attr('type') === 'text';
+        $pwd.attr('type', showing ? 'password' : 'text');
+        $(this).toggleClass('showing', !showing).attr('aria-pressed', String(!showing));
+    });
 
     ensureMigrated(function() {
         reloadAndRender(null);

@@ -1,6 +1,6 @@
 // Chrome Proxy helper - popup
-// Each row is a profile; click it to expand the proxy types that profile has
-// configured, then click a type to make that profile active and apply it.
+// In multi-profile mode each row is an expandable profile; in single-profile
+// mode the active profile's proxy types are listed flat at the top level.
 
 document.documentElement.lang = chrome.i18n.getUILanguage();
 
@@ -9,13 +9,47 @@ var CHEVRON_SVG = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" st
 // Modes that are always offered but tucked behind the "More" row unless the
 // profile is currently using one of them.
 var SECONDARY_MODES = ['system', 'auto_detect'];
+var initialRenderDone = false;
 
-function buildModeRow(p, mode, current) {
+function modeDetail(p, mode) {
+    if (!p) return '';
+    switch (normalizeMode(mode)) {
+        case 'http':
+            return (p.http_host && p.http_port) ? (p.http_host + ':' + p.http_port) : '';
+        case 'https':
+            return (p.https_host && p.https_port) ? (p.https_host + ':' + p.https_port) : '';
+        case 'socks':
+            return (p.socks_host && p.socks_port)
+                ? (resolveMode(p, 'socks').toUpperCase() + ' · ' + p.socks_host + ':' + p.socks_port)
+                : '';
+        case 'pac_url': {
+            var pacType = normalizePacType(p.pac_type);
+            var host = p.pac_script_url && p.pac_script_url[pacType.split(':')[0]];
+            return host ? (pacType + host) : '';
+        }
+        default:
+            return '';
+    }
+}
+
+function buildModeRow(p, mode, current, showSubtext) {
     var $li = $('<li>').attr('data-apply', resolveMode(p, mode));
     if (mode === current) $li.addClass('current');
-    $li.append($('<div>').addClass('menu')
-        .append($('<div>').addClass('icon').html(modeIcon(mode)))
-        .append($('<span>').addClass('text').text(modeLabel(mode))));
+    var detail = modeDetail(p, mode);
+    if (detail) $li.attr('title', detail);
+
+    var $menu = $('<div>').addClass('menu')
+        .append($('<div>').addClass('icon').html(modeIcon(mode)));
+
+    if (showSubtext && detail) {
+        $menu.append($('<div>').addClass('label-group')
+            .append($('<span>').addClass('text').text(modeLabel(mode)))
+            .append($('<span>').addClass('subtext').text(detail)));
+    } else {
+        $menu.append($('<span>').addClass('text').text(modeLabel(mode)));
+    }
+
+    $li.append($menu);
     return $li;
 }
 
@@ -59,9 +93,37 @@ function renderProfileList(profiles, activeId) {
     });
 }
 
+function renderSingleProfile(profiles, activeId) {
+    var $list = $('#profile-list').empty();
+    var p = activeId && profiles[activeId];
+    if (!p) return;
+
+    var current = normalizeMode(p.mode);
+    var configured = configuredModes(p);
+    var builtin = ['direct'].concat(SECONDARY_MODES);
+
+    configured.forEach(function(mode) {
+        $list.append(buildModeRow(p, mode, current, true).addClass('mode-row').attr('data-profile-id', activeId));
+    });
+    if (configured.length) {
+        $list.append($('<li>').addClass('mode-divider').attr('aria-hidden', 'true'));
+    }
+    builtin.forEach(function(mode) {
+        $list.append(buildModeRow(p, mode, current, false).addClass('mode-row').attr('data-profile-id', activeId));
+    });
+}
+
 function refresh() {
-    listProfiles(function(profiles, active) {
-        renderProfileList(profiles, active);
+    listProfiles(function(profiles, active, profileMode) {
+        if (initialRenderDone) {
+            document.body.classList.add('no-entrance');
+        }
+        if (profileMode === PROFILE_MODE_SINGLE) {
+            renderSingleProfile(profiles, active);
+        } else {
+            renderProfileList(profiles, active);
+        }
+        initialRenderDone = true;
     });
 }
 
@@ -87,9 +149,10 @@ document.addEventListener('DOMContentLoaded', function() {
         $(this).closest('.modes').toggleClass('show-extra');
     });
 
-    $('#profile-list').on('click', '.modes li[data-apply]', function() {
-        var id = $(this).closest('.profile-item').attr('data-profile-id');
-        var mode = $(this).attr('data-apply');
+    $('#profile-list').on('click', 'li[data-apply]', function() {
+        var $li = $(this);
+        var id = $li.attr('data-profile-id') || $li.closest('.profile-item').attr('data-profile-id');
+        var mode = $li.attr('data-apply');
         if (!id || !mode) return;
         setActiveAndApplyMode(id, mode, refresh);
     });

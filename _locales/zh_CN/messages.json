@@ -221,6 +221,15 @@
     "profile_active_indicator": {
         "message": "（当前）"
     },
+    "enable_multi_profile": {
+        "message": "启用多配置模式"
+    },
+    "saved": {
+        "message": "已保存"
+    },
+    "profile_mode_single_hint": {
+        "message": "其他配置会被保留，重新启用多配置模式后可继续使用。"
+    },
     "cycle_profile_command": {
         "message": "切换到下一个代理配置"
     },
@@ -243,13 +252,13 @@
         "message": "配置(Profile)"
     },
     "usage_profiles_body": {
-        "message": "为每个使用场景创建一个配置(如工作、家庭、出行)。使用本页顶部的工具栏: + New 新建, Rename / Duplicate / Delete 管理已有配置。在弹窗中切换当前生效的配置。"
+        "message": "可在「常规 → 高级设置」中开启或关闭多配置模式。启用多配置模式后，可为每个使用场景创建一个配置（如工作、家庭、出行），使用页面顶部工具栏（新建 / 重命名 / 复制 / 删除）管理，并在弹窗中切换当前生效的配置。"
     },
     "usage_modes_title": {
         "message": "代理类型"
     },
     "usage_modes_body": {
-        "message": "每个配置会记住自己当前使用的代理类型。弹窗中列出 Direct 以及你在其他标签页里填好的每一项 HTTP / HTTPS / SOCKS / PAC 设置；System 和 Auto Detect (WPAD) 收在「更多」一行里。"
+        "message": "每个配置会记住自己当前使用的代理类型。弹窗中列出你在其他标签页填好的 HTTP / HTTPS / SOCKS / PAC 设置以及直接连接、系统代理和自动检测 (WPAD)；默认模式下全部平铺展示，启用多配置模式后系统代理和自动检测收在「更多」一行里。"
     },
     "usage_servers_title": {
         "message": "服务器设置"
@@ -279,12 +288,12 @@
         "message": "快捷键"
     },
     "usage_shortcuts_body": {
-        "message": "Alt+P 切换到下一个配置。Alt+O 打开此选项页。可在 chrome://extensions/shortcuts 自定义快捷键。"
+        "message": "Alt+P 切换到下一个配置（仅多配置模式有效）。Alt+O 打开此选项页。可在 chrome://extensions/shortcuts 自定义快捷键。"
     },
     "usage_switching_title": {
         "message": "切换配置"
     },
     "usage_switching_body": {
-        "message": "点击工具栏扩展图标打开弹窗。点击某个配置将其展开，再点击一种代理类型 — 该配置随即生效，代理立即应用到 Chrome。"
+        "message": "点击工具栏扩展图标打开弹窗。默认模式下直接点击代理类型即可生效；多配置模式下先点击某个配置展开，再点击代理类型即可激活并立即应用到 Chrome。"
     }
 }

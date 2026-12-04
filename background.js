@@ -107,10 +107,11 @@ chrome.commands.onCommand.addListener(function(command) {
         return;
     }
     if (command === 'cycle-profile') {
-        chrome.storage.local.get(['profiles', 'activeProfileId'], function(r) {
-            var ids = Object.keys(r.profiles || {});
+        listProfiles(function(profiles, activeId, profileMode) {
+            if (profileMode !== PROFILE_MODE_MULTI) return;
+            var ids = Object.keys(profiles);
             if (ids.length < 2) return;
-            var idx = ids.indexOf(r.activeProfileId);
+            var idx = ids.indexOf(activeId);
             var nextId = ids[(idx + 1) % ids.length];
             setActiveAndApply(nextId);
         });

@@ -167,6 +167,15 @@
     "profile_active_indicator": {
         "message": "(active)"
     },
+    "enable_multi_profile": {
+        "message": "Enable Multiple Profiles"
+    },
+    "saved": {
+        "message": "Saved"
+    },
+    "profile_mode_single_hint": {
+        "message": "Other profiles are preserved and will reappear when you re-enable Multiple Profiles."
+    },
     "cycle_profile_command": {
         "message": "Cycle to next proxy profile"
     },
@@ -192,13 +201,13 @@
         "message": "Profiles"
     },
     "usage_profiles_body": {
-        "message": "Create one profile per environment (Work, Home, Travel). Use the bar at the top of this page: + New to create, Rename / Duplicate / Delete to manage. Switch the active profile from the popup."
+        "message": "Enable or disable Multiple Profiles under General → Advanced Settings. In Multiple Profiles mode, create one profile per environment (Work, Home, Travel) using the top bar (+ New, Rename, Duplicate, Delete) and switch the active profile from the popup."
     },
     "usage_modes_title": {
         "message": "Proxy Types"
     },
     "usage_modes_body": {
-        "message": "Each profile remembers which proxy type it's using. The popup lists Direct plus every HTTP / HTTPS / SOCKS / PAC entry you've filled in under the other tabs; System and Auto Detect (WPAD) sit behind a \"More\" row."
+        "message": "Each profile remembers which proxy type it's using. The popup lists every HTTP / HTTPS / SOCKS / PAC entry you've filled in plus Direct, System, and Auto Detect (WPAD) — shown flat in Single Profile mode, or with System and Auto Detect tucked under a \"More\" row in Multiple Profiles mode."
     },
     "usage_servers_title": {
         "message": "Server Configuration"
@@ -228,12 +237,12 @@
         "message": "Keyboard Shortcuts"
     },
     "usage_shortcuts_body": {
-        "message": "Alt+P cycles to the next profile. Alt+O opens this options page. Customize the shortcuts at chrome://extensions/shortcuts."
+        "message": "Alt+P cycles to the next profile (Multiple Profiles mode only). Alt+O opens this options page. Customize the shortcuts at chrome://extensions/shortcuts."
     },
     "usage_switching_title": {
         "message": "Switching Profiles"
     },
     "usage_switching_body": {
-        "message": "Click the toolbar icon to open the popup. Click a profile to expand it, then click a proxy type — that profile becomes active and the proxy is applied to Chrome immediately."
+        "message": "Click the toolbar icon to open the popup. In Single Profile mode, click a proxy type directly to apply it. In Multiple Profiles mode, click a profile to expand it, then click a proxy type — that profile becomes active and is applied immediately."
     }
 }

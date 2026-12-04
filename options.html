@@ -24,41 +24,67 @@
         <!-- ======== Sidebar ======== -->
         <div class="navigation">
             <h1>
-                <a data-i18n-content="proxy_helper_options">Proxy Helper</a>
+                <span class="brand-logo" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h10M10 3l3 3-3 3"/><path d="M13 10H3M6 7l-3 3 3 3"/></svg>
+                </span>
+                <span data-i18n-content="proxy_helper_options">Proxy Helper</span>
             </h1>
 
             <div class="nav-section-label" data-i18n-content="configure">Configure</div>
             <ul class="menu">
                 <li class="selected">
-                    <a href="#general" data-i18n-content="General">General</a>
+                    <a href="#general">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                        <span data-i18n-content="General">General</span>
+                    </a>
                 </li>
                 <li>
-                    <a href="#pac-config">PAC</a>
+                    <a href="#pac-config">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <span>PAC</span>
+                    </a>
                 </li>
                 <li>
-                    <a href="#rules" data-i18n-content="Rules">Rules</a>
+                    <a href="#rules">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                        <span data-i18n-content="Rules">Rules</span>
+                    </a>
                 </li>
                 <li>
-                    <a href="#auth-config" data-i18n-content="authConfig">Authentication</a>
+                    <a href="#auth-config">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                        <span data-i18n-content="authConfig">Authentication</span>
+                    </a>
                 </li>
             </ul>
 
             <div class="nav-section-label" data-i18n-content="Help">Help</div>
             <ul class="menu">
                 <li>
-                    <a href="#usage" data-i18n-content="usage">Usage</a>
+                    <a href="#usage">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <span data-i18n-content="usage">Usage</span>
+                    </a>
                 </li>
             </ul>
 
             <div class="nav-section-label" data-i18n-content="info">Info</div>
             <ul class="menu">
                 <li>
-                    <a href="#about" data-i18n-content="About">About</a>
+                    <a href="#about">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                        <span data-i18n-content="About">About</span>
+                    </a>
                 </li>
                 <li>
-                    <a href="#changelog" data-i18n-content="changelog">Changelog</a>
+                    <a href="#changelog">
+                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <span data-i18n-content="changelog">Changelog</span>
+                    </a>
                 </li>
             </ul>
+
+            <div class="nav-footer">v<span class="version"></span></div>
         </div>
 
         <!-- ======== Main Content ======== -->
@@ -66,27 +92,27 @@
 
             <!-- ======== General ======== -->
             <div id="general" class="selected">
-                <header><h1 data-i18n-content="proxy_servers">Proxy Servers</h1></header>
+                <header><h1 data-i18n-content="General">General</h1></header>
                 <div class="content">
-                    <h3 data-i18n-content="proxy_servers">Server Configuration</h3>
+                    <h3 data-i18n-content="proxy_servers">Proxy Servers</h3>
                     <section>
-                        <div>
-                            <span class="ip_label" data-i18n-content="http_proxy">HTTP Proxy:</span>
-                            <input type="text" id="http-host" size="15" placeholder="127.0.0.1"/>
+                        <div class="form-row">
+                            <span class="field_label" data-i18n-content="http_proxy">HTTP Proxy:</span>
+                            <input type="text" id="http-host" class="host-input" placeholder="127.0.0.1"/>
                             <span class="port_label" data-i18n-content="port">Port:</span>
-                            <input type="text" size="6" id="http-port" placeholder="8080"/>
+                            <input type="text" id="http-port" class="port-input" placeholder="8080"/>
                         </div>
-                        <div>
-                            <span class="ip_label" data-i18n-content="https_proxy">HTTPS Proxy:</span>
-                            <input type="text" id="https-host" size="15" placeholder="127.0.0.1"/>
+                        <div class="form-row">
+                            <span class="field_label" data-i18n-content="https_proxy">HTTPS Proxy:</span>
+                            <input type="text" id="https-host" class="host-input" placeholder="127.0.0.1"/>
                             <span class="port_label" data-i18n-content="port">Port:</span>
-                            <input type="text" size="6" id="https-port" placeholder="8080"/>
+                            <input type="text" id="https-port" class="port-input" placeholder="8080"/>
                         </div>
-                        <div>
-                            <span class="ip_label" data-i18n-content="socks_proxy">SOCKS Proxy:</span>
-                            <input type="text" id="socks-host" size="15" placeholder="127.0.0.1"/>
+                        <div class="form-row">
+                            <span class="field_label" data-i18n-content="socks_proxy">SOCKS Proxy:</span>
+                            <input type="text" id="socks-host" class="host-input" placeholder="127.0.0.1"/>
                             <span class="port_label" data-i18n-content="port">Port:</span>
-                            <input type="text" size="6" id="socks-port" placeholder="1080"/>
+                            <input type="text" id="socks-port" class="port-input" placeholder="1080"/>
                         </div>
                         <div class="socks">
                             <label class="socks-toggle"><input type="radio" id="socks4" name="socks"/><span>SOCKS4</span></label>
@@ -96,7 +122,7 @@
 
                     <h3 data-i18n-content="advanced_settings">Advanced Settings</h3>
                     <section>
-                        <div>
+                        <div class="form-row">
                             <span class="field_label" data-i18n-content="proxy_rules">Proxy Mode:</span>
                             <select id="proxy-rule">
                                 <option value="singleProxy">singleProxy</option>
@@ -106,6 +132,13 @@
                                 <option value="fallbackProxy">fallbackProxy</option>
                             </select>
                         </div>
+                        <div class="checkbox">
+                            <label class="checkbox-label">
+                                <input id="multi-profile" type="checkbox"/>
+                                <span data-i18n-content="enable_multi_profile">Enable Multiple Profiles</span>
+                            </label>
+                        </div>
+                        <p id="profile-mode-hint" class="profile-mode-hint" data-i18n-content="profile_mode_single_hint" style="display: none;">Other profiles are preserved and will reappear when you re-enable Multiple Profiles.</p>
                     </section>
                 </div>
             </div>
@@ -116,12 +149,12 @@
                 <div class="content">
                     <h3>PAC URL</h3>
                     <section>
-                        <div>
+                        <div class="form-row pac-url-row">
                             <select id="pac-type">
                                 <option>http://</option>
                                 <option>https://</option>
                             </select>
-                            <input type="text" size="30" id="pac-script-url" placeholder="127.0.0.1/proxy.pac"/>
+                            <input type="text" id="pac-script-url" class="pac-url-input" placeholder="127.0.0.1/proxy.pac"/>
                             <a href='#' class='tooltip'>
                                 <svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                                 <span>
@@ -150,7 +183,7 @@
                 <header><h1 data-i18n-content="Rules">Bypass Rules</h1></header>
                 <div class="content">
                     <section>
-                        <div>
+                        <div class="form-row">
                             <span class="field_label" data-i18n-content="rules_mode">Rules Mode:</span>
                             <select id="rules-mode">
                                 <option value="Whitelist" data-i18n-content="Whitelist">Whitelist</option>
@@ -181,8 +214,10 @@
                         <h4 data-i18n-content="use_predefine_list">Built-in bypass list</h4>
                         <section>
                             <div class="checkbox">
-                                <input id='china-list' type="checkbox"/>
-                                <span data-i18n-content="china_list">China List</span>
+                                <label class="checkbox-label">
+                                    <input id='china-list' type="checkbox"/>
+                                    <span data-i18n-content="china_list">China List</span>
+                                </label>
                             </div>
                         </section>
                     </div>
@@ -215,9 +250,9 @@
                 <div class="content">
                     <h3 data-i18n-content="authentication">Proxy Authentication</h3>
                     <section>
-                        <div>
+                        <div class="form-row">
                             <span class="field_label" data-i18n-content="user">Username:</span>
-                            <input type="text" id="username" size="20" placeholder="username"/>
+                            <input type="text" id="username" class="auth-input" placeholder="username"/>
                             <a href='#' class='tooltip'>
                                 <svg class="info-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                                 <span>
@@ -225,9 +260,15 @@
                                 </span>
                             </a>
                         </div>
-                        <div>
+                        <div class="form-row">
                             <span class="field_label" data-i18n-content="pass">Password:</span>
-                            <input type="password" id="password" size="20" placeholder="••••••••"/>
+                            <div class="password-wrap">
+                                <input type="password" id="password" class="auth-input" placeholder="••••••••"/>
+                                <button type="button" id="toggle-password" class="password-toggle" aria-label="Toggle password visibility" aria-pressed="false">
+                                    <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                                </button>
+                            </div>
                         </div>
                     </section>
                 </div>
@@ -244,17 +285,17 @@
 
                     <h3 data-i18n-content="usage_profiles_title">Profiles</h3>
                     <section>
-                        <p data-i18n-content="usage_profiles_body">Create one profile per environment (Work, Home, Travel). Use the bar at the top of this page: + New to create, Rename / Duplicate / Delete to manage. Switch the active profile from the popup.</p>
+                        <p data-i18n-content="usage_profiles_body">Enable or disable Multiple Profiles under General → Advanced Settings. In Multiple Profiles mode, create one profile per environment (Work, Home, Travel) using the top bar (+ New, Rename, Duplicate, Delete) and switch the active profile from the popup.</p>
                     </section>
 
                     <h3 data-i18n-content="usage_switching_title">Switching Profiles</h3>
                     <section>
-                        <p data-i18n-content="usage_switching_body">Click the toolbar icon to open the popup. Click a profile to expand it, then click a proxy type — that profile becomes active and the proxy is applied to Chrome immediately.</p>
+                        <p data-i18n-content="usage_switching_body">Click the toolbar icon to open the popup. In Single Profile mode, click a proxy type directly to apply it. In Multiple Profiles mode, click a profile to expand it, then click a proxy type — that profile becomes active and is applied immediately.</p>
                     </section>
 
                     <h3 data-i18n-content="usage_modes_title">Proxy Types</h3>
                     <section>
-                        <p data-i18n-content="usage_modes_body">Each profile remembers which proxy type it's using. The popup lists Direct plus every HTTP / HTTPS / SOCKS / PAC entry you've filled in under the other tabs; System and Auto Detect (WPAD) sit behind a "More" row.</p>
+                        <p data-i18n-content="usage_modes_body">Each profile remembers which proxy type it's using. The popup lists every HTTP / HTTPS / SOCKS / PAC entry you've filled in plus Direct, System, and Auto Detect (WPAD) — shown flat in Single Profile mode, or with System and Auto Detect tucked under a "More" row in Multiple Profiles mode.</p>
                     </section>
 
                     <h3 data-i18n-content="usage_servers_title">Server Configuration</h3>
@@ -279,7 +320,7 @@
 
                     <h3 data-i18n-content="usage_shortcuts_title">Keyboard Shortcuts</h3>
                     <section>
-                        <p data-i18n-content="usage_shortcuts_body">Alt+P cycles to the next profile. Alt+O opens this options page. Customize the shortcuts at chrome://extensions/shortcuts.</p>
+                        <p data-i18n-content="usage_shortcuts_body">Alt+P cycles to the next profile (Multiple Profiles mode only). Alt+O opens this options page. Customize the shortcuts at chrome://extensions/shortcuts.</p>
                     </section>
                 </div>
             </div>
@@ -320,6 +361,16 @@
             <div id="changelog">
                 <header><h1 data-i18n-content="changelog">Changelog</h1></header>
                 <div class="content">
+                    <h3>v2.1.6 — 2026-12-04</h3>
+                    <section>
+                        <ul class="changelog-entries">
+                            <li>Add an "Enable Multiple Profiles" toggle under General → Advanced Settings to switch between single-profile and multi-profile modes while preserving any stored profiles.</li>
+                            <li>In single-profile mode, restore the flat popup layout (configured proxy types plus Direct, System, and Auto Detect), hide the top Profiles bar in Options, and disable the <code>Alt+P</code> profile-cycling shortcut.</li>
+                            <li>Default fresh installs and single-profile upgrades to single-profile mode; existing setups with more than one profile remain in multi-profile mode.</li>
+                            <li>Overall UI polish across popup and options: show endpoint details on single-profile popup rows, remove click-flicker on mode switch, unify sidebar icons and form alignment, add a password visibility toggle and auto-save confirmation toast, and refine dark-mode contrast.</li>
+                        </ul>
+                    </section>
+
                     <h3>v2.1.5 — 2026-11-18</h3>
                     <section>
                         <ul class="changelog-entries">
@@ -550,6 +601,10 @@
             </div>
 
         </div>
+    </div>
+    <div id="save-toast" class="save-toast" role="status" aria-live="polite">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span data-i18n-content="saved">Saved</span>
     </div>
 </body>
 </html>

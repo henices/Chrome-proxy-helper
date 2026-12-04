@@ -33,4 +33,8 @@ document.addEventListener('DOMContentLoaded',
        if (message)
          $(this).html(message);
     });
+    var verEl = document.querySelector('.navigation .version');
+    if (verEl && chrome.runtime && chrome.runtime.getManifest) {
+      verEl.textContent = chrome.runtime.getManifest().version;
+    }
 });
